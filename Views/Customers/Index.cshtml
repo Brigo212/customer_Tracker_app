@@ -1,0 +1,52 @@
+﻿<div id="cardCustomersTable" class="table-card table-responsive-modern">
+    <table id="tblCustomers" class="table-modern">
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Address</th>
+                <th>Telephone</th>
+                <th>Contact Person</th>
+                <th>Email</th>
+                <th>VAT Number</th>
+                <th style="width:150px;">Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            @if (Model?.Count > 0)
+            {
+                foreach (var item in Model!)
+                {
+                    <tr id="rowCustomer-@item.Id">
+                        <td>@item.Name</td>
+                        <td>@item.Address</td>
+                        <td>@item.Telephone</td>
+                        <td>@item.ContactPersonName</td>
+                        <td>@item.ContactPersonEmail</td>
+                        <td>@item.VatNumber</td>
+                        <td class="table-actions">
+                            <a id="btnEditCustomer-@item.Id"
+                               asp-action="Manage" asp-route-id="@item.Id"
+                               class="btn btn-warning btn-sm-pill">
+                                Edit
+                            </a>
+                            <form asp-action="Delete" asp-route-id="@item.Id" method="post" class="d-inline">
+                                @Html.AntiForgeryToken()
+                                <button id="btnDeleteCustomer-@item.Id" type="submit"
+                                        class="btn btn-danger btn-sm-pill"
+                                        onclick="return confirm('Delete @item.Name?');">
+                                    Delete
+                                </button>
+                            </form>
+                        </td>
+                    </tr>
+                }
+            }
+            else
+            {
+                <tr id="rowNoCustomers">
+                    <td colspan="7" class="text-center py-3">No customers found.</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

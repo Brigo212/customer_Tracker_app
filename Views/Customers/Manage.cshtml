@@ -1,0 +1,82 @@
+﻿@model CustomerTrackerApp.Models.Customer
+
+@{
+    ViewData["Title"] = (Model.Id == 0) ? "Add Customer" : "Edit Customer";
+}
+
+<div class="card shadow p-4 bg-light text-dark">
+    <h2 class="mb-4">@ViewData["Title"]</h2>
+
+    @* Success/Error alerts *@
+    @if (TempData["Success"] != null)
+    {
+        <div class="alert alert-success alert-dismissible fade show" role="alert">
+            @TempData["Success"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+    }
+    @if (TempData["Error"] != null)
+    {
+        <div class="alert alert-danger alert-dismissible fade show" role="alert">
+            @TempData["Error"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+    }
+
+    <form asp-action="Manage" method="post">
+        @Html.AntiForgeryToken()
+        <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+        <input type="hidden" asp-for="Id" />
+
+        <div class="mb-3">
+            <label asp-for="Name" class="form-label"></label>
+            <input asp-for="Name" class="form-control" />
+            <span asp-validation-for="Name" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="Address" class="form-label"></label>
+            <input asp-for="Address" class="form-control" />
+            <span asp-validation-for="Address" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="Telephone" class="form-label"></label>
+            <input asp-for="Telephone" class="form-control" />
+            <span asp-validation-for="Telephone" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="ContactPersonName" class="form-label"></label>
+            <input asp-for="ContactPersonName" class="form-control" />
+            <span asp-validation-for="ContactPersonName" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="ContactPersonEmail" class="form-label"></label>
+            <input asp-for="ContactPersonEmail" class="form-control" />
+            <span asp-validation-for="ContactPersonEmail" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="VatNumber" class="form-label"></label>
+            <input asp-for="VatNumber" class="form-control" />
+            <span asp-validation-for="VatNumber" class="text-danger"></span>
+        </div>
+
+        <div class="d-flex gap-2">
+            <button id="btnSaveCustomer" type="submit" class="btn btn-success">
+                @(Model.Id == 0 ? "Add Customer" : "Save Changes")
+            </button>
+            <a id="btnViewCustomers" asp-controller="Customers" asp-action="Index" class="btn btn-secondary">
+                View Customers
+            </a>
+        </div>
+    </form>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

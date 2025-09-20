@@ -1,0 +1,139 @@
+
+:root {
+    --bg: #2A6572;
+    --text: #F8F4F0;
+    --header: #121E29;
+    --primary: #99BF00;
+    --primary-hover: #88AA00;
+    --shadow: 0 4px 16px rgba(0,0,0,0.12);
+}
+
+/* =========================
+    base
+   ========================= */
+body {
+    background-color: var(--bg);
+    color: var(--text);
+    font-family: 'Ubuntu', sans-serif;
+}
+
+
+.custom-header {
+    background-color: var(--header);
+    color: var(--text);
+}
+
+.custom-main {
+    background-color: var(--bg);
+    padding: 20px;
+    border-radius: 8px;
+}
+
+.custom-footer {
+    background-color: var(--header);
+    color: var(--text);
+    padding: 10px 0;
+}
+
+/* Navbar */
+.nav-link {
+    color: var(--text) !important;
+}
+
+    .nav-link:hover {
+        color: var(--primary) !important;
+    }
+
+/* =========================
+   Buttons
+   ========================= */
+.btn {
+    border-radius: 25px !important;
+    padding: 0.45rem 1.1rem;
+    font-weight: 500;
+}
+
+.btn-primary {
+    background-color: var(--primary);
+    border-color: var(--primary);
+    color: #fff;
+}
+
+    .btn-primary:hover {
+        background-color: var(--primary-hover);
+        border-color: var(--primary-hover);
+        color: #fff;
+    }
+
+.btn-sm-pill {
+    border-radius: 20px !important;
+    padding: 0.25rem 0.75rem;
+    font-size: 0.85rem;
+}
+
+/* =========================
+    table
+   ========================= */
+
+.table-responsive-modern {
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch; 
+}
+
+.table-card {
+    background-color: #F8F4F0;
+    color: #121E29;
+    border-radius: 16px;
+    padding: 16px;
+    box-shadow: var(--shadow);
+    margin-bottom: 20px;
+}
+
+.table-modern {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    
+}
+    .table-modern th,
+    .table-modern td {
+        padding: 14px 16px;
+        vertical-align: middle;
+        border-bottom: 1px solid rgba(18,30,41,0.15);
+        white-space: nowrap;
+    }
+
+    .table-modern thead th {
+        position: sticky;
+        top: 0;
+        z-index: 2;
+        background: var(--header);
+        color: var(--text);
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.02em;
+        border-bottom: none;
+    }
+
+    .table-modern tbody tr:nth-child(even) {
+        background: rgba(18,30,41,0.04);
+    }
+
+    .table-modern tbody tr:hover {
+        background: rgba(153,191,0,0.10);
+    }
+
+/* Right-align action column on wider screens and prevent wrap */
+@media (min-width: 768px) {
+    .table-actions {
+        text-align: right;
+        white-space: nowrap;
+    }
+}
+
+
+#tblCustomers {
+    min-width: 860px;
+}
+

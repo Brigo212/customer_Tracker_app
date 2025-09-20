@@ -1,0 +1,70 @@
+# Build results
+bin/
+obj/
+out/
+
+# Visual Studio files
+.vs/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# Logs
+*.log
+
+# Temporary files
+*.tmp
+*.temp
+*.bak
+*.backup
+*.cache
+*.pdb
+
+# Publish outputs
+*.publish/
+publish/
+
+# Database files (LocalDB)
+*.mdf
+*.ldf
+
+# Packages
+*.nupkg
+*.snupkg
+packages/
+*.nuspec
+
+# Compiled DLLs
+*.dll
+*.exe
+
+# ASP.NET scaffolding
+ScaffoldingReadMe.txt
+
+# Rider / JetBrains
+.idea/
+*.sln.iml
+
+# OS generated files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Entity Framework
+Migrations/
+
+# Test results
+TestResults/
+*.coverage
+*.coveragexml
+
+# Others
+*.swp
+*.lock
+
+# ----------------------------
+# Keep database scripts
+# ----------------------------
+!database/
+!database/*.sql

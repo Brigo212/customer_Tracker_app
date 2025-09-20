@@ -1,0 +1,18 @@
+﻿@{
+    ViewData["Title"] = "Home";
+}
+
+<div class="text-center mt-5">
+    <h1 class="display-4">Welcome to Customer Tracker</h1>
+    <p class="lead">Manage customers easily.</p>
+
+    <div class="d-flex justify-content-center gap-3 mt-4">
+        <a id="btnViewCustomersHome" asp-controller="Customers" asp-action="Index" class="btn btn-primary btn-lg">
+            View Customers
+        </a>
+        <a id="btnAddCustomerHome" asp-controller="Customers" asp-action="Manage" class="btn btn-success btn-lg">
+            Add Customer
+        </a>
+    </div>
+
+</div>
